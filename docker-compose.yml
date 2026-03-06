@@ -1,0 +1,16 @@
+services:
+  spark-iceberg:
+    build: .
+    container_name: spark-iceberg
+    stdin_open: true
+    tty: true
+    volumes:
+      - iceberg_warehouse:/tmp/iceberg_warehouse
+      - ./conf/spark-defaults.conf:/opt/spark/conf/spark-defaults.conf:ro
+      - ./examples:/opt/examples:ro
+    ports:
+      - "4040:4040"   # Spark UI
+      - "18080:18080" # Spark History Server (optional)
+
+volumes:
+  iceberg_warehouse:
